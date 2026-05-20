@@ -38,13 +38,7 @@
   ::-webkit-scrollbar-track { background: var(--bg); }
   ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
 
-  /* ── Noise overlay ── */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none; z-index: 9999; opacity: .5;
-  }
+
 
   /* ── Nav ── */
   nav {
@@ -104,6 +98,7 @@
   }
   .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
   @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   .hero-name {
     font-family: var(--font-display); font-size: clamp(2.8rem, 6vw, 5rem);
@@ -147,6 +142,7 @@
   /* Hero avatar */
   .hero-avatar-wrap {
     position: relative; display: flex; justify-content: center; align-items: center;
+    overflow: hidden;
   }
   .hero-avatar-ring {
     width: 320px; height: 320px; border-radius: 50%;
@@ -154,11 +150,12 @@
     display: flex; align-items: center; justify-content: center;
     position: relative; animation: spin 20s linear infinite;
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  
   .hero-avatar-ring::before {
     content: ''; position: absolute; inset: 10px; border-radius: 50%;
     border: 2px dashed rgba(255,107,157,.2);
     animation: spin 15s linear infinite reverse;
+    
   }
   .hero-avatar-inner {
     width: 240px; height: 240px; border-radius: 50%;
@@ -322,7 +319,7 @@
   }
 
   /* ── Animations ── */
-  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-up { opacity: 1; transform: translateY(0); }
   .fade-up.visible { opacity: 1; transform: translateY(0); }
 </style>
 </head>
@@ -399,7 +396,6 @@
       <div class="skill-pill fade-up"><div class="icon">🎨</div><div class="name">CSS</div><div class="level">Advanced</div></div>
       <div class="skill-pill fade-up"><div class="icon">⚡</div><div class="name">JavaScript</div><div class="level">Intermediate</div></div>
       <div class="skill-pill fade-up"><div class="icon">☕</div><div class="name">Java</div><div class="level">Intermediate</div></div>
-      <div class="skill-pill fade-up"><div class="icon">🔵</div><div class="name">C</div><div class="level">Basics</div></div>
       <div class="skill-pill fade-up"><div class="icon">☁️</div><div class="name">Cloud</div><div class="level">Learning</div></div>
       <div class="skill-pill fade-up"><div class="icon">🔧</div><div class="name">DevOps</div><div class="level">Learning</div></div>
       <div class="skill-pill fade-up"><div class="icon">🗄️</div><div class="name">Backend</div><div class="level">Learning</div></div>
@@ -438,13 +434,14 @@
         </div>
       </div>
       <div class="project-card fade-up">
-        <div class="project-thumb" style="background: linear-gradient(135deg,#2e1a2e,#3e1663)">✨</div>
+        <div class="project-thumb" style="background: linear-gradient(135deg,#1a2e2e,#163e3e)">📚</div>
         <div class="project-info">
-          <div class="project-tag">Coming Soon</div>
-          <div class="project-title">Next Project</div>
-          <p class="project-desc">Working on something exciting with backend integration and cloud deployment. Stay tuned!</p>
+          <div class="project-tag">Full Stack · LMS</div>
+          <div class="project-title">Classify X LMS App</div>
+          <p class="project-desc">A Learning Management System app designed to streamline course management, student tracking, and educational content delivery.</p>
           <div class="project-links">
-            <a href="#" class="project-link">In Progress...</a>
+            <a href="#" class="project-link">Live Demo →</a>
+            <a href="#" class="project-link">GitHub</a>
           </div>
         </div>
       </div>
@@ -459,7 +456,7 @@
     <h2 class="section-title fade-up">My <span>Education</span></h2>
     <div class="edu-timeline">
       <div class="edu-item fade-up">
-        <div class="edu-year">2022 – Present</div>
+        <div class="edu-year">2023 – Present</div>
         <div class="edu-degree">B.Tech — Computer Science Engineering</div>
         <div class="edu-school">Specialization in Full Stack Development · Cloud &amp; DevOps</div>
       </div>
@@ -484,18 +481,11 @@
     <h2 class="section-title fade-up">Internship <span>Experience</span></h2>
     <div class="exp-grid">
       <div class="exp-card fade-up">
-        <div class="exp-badge">Internship 1</div>
-        <div class="exp-title">Web Developer Intern</div>
-        <div class="exp-company">ABC Tech</div>
-        <div class="exp-duration">📅 3 Months</div>
+        <div class="exp-badge">Internship</div>
+        <div class="exp-title">Web Developer</div>
+        <div class="exp-company">CodeFC Technologies</div>
+        <div class="exp-duration">📅 1 Month</div>
         <p class="exp-desc">Worked on developing and maintaining web applications. Gained hands-on experience with frontend technologies and team collaboration.</p>
-      </div>
-      <div class="exp-card fade-up">
-        <div class="exp-badge">Internship 2</div>
-        <div class="exp-title">Full Stack Developer Intern</div>
-        <div class="exp-company">XYZ Solutions</div>
-        <div class="exp-duration">📅 6 Months</div>
-        <p class="exp-desc">Contributed to full stack development projects. Built responsive UIs and worked on backend integrations in a collaborative team environment.</p>
       </div>
     </div>
   </div>
@@ -554,11 +544,8 @@
 </div>
 
 <script>
-  // Fade-up on scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  // Make all fade-up elements visible immediately
+  document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
 
   // Close modal on backdrop click
   document.querySelectorAll('.modal-overlay').forEach(m => {
